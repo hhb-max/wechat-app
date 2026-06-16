@@ -1,0 +1,87 @@
+<view class="container {{theme === 'dark' ? 'page-dark' : ''}}">
+  <view class="header">
+    <text class="header-title">错题本</text>
+    <view class="header-actions">
+      <text class="action-btn" bindtap="clearAll">清空</text>
+    </view>
+  </view>
+
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-value">{{wrongQuestions.length}}</text>
+      <text class="stat-label">错题数量</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{reviewedCount}}</text>
+      <text class="stat-label">已复习</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{unreviewedCount}}</text>
+      <text class="stat-label">待复习</text>
+    </view>
+  </view>
+
+  <view class="filter-tabs">
+    <view 
+      class="tab-item {{filter === 'all' ? 'active' : ''}}"
+      bindtap="setFilter"
+      data-filter="all"
+    >全部</view>
+    <view 
+      class="tab-item {{filter === 'unreviewed' ? 'active' : ''}}"
+      bindtap="setFilter"
+      data-filter="unreviewed"
+    >待复习</view>
+    <view 
+      class="tab-item {{filter === 'reviewed' ? 'active' : ''}}"
+      bindtap="setFilter"
+      data-filter="reviewed"
+    >已复习</view>
+  </view>
+
+  <view class="wrong-list">
+    <view 
+      wx:for="{{filteredQuestions}}" 
+      wx:key="id" 
+      class="wrong-item card"
+      bindtap="viewQuestion"
+      data-question="{{item}}"
+    >
+      <view class="wrong-header">
+        <text class="tag tag-warning">{{getCategoryName(item.categoryId)}}</text>
+        <view class="wrong-status">
+          <text wx:if="{{item.reviewed}}" class="status-icon reviewed">✓</text>
+          <text wx:else class="status-icon pending">●</text>
+        </view>
+      </view>
+      <view class="wrong-content">
+        {{item.question}}
+      </view>
+      <view class="wrong-footer">
+        <text class="add-time">{{formatTime(item.addedTime)}}</text>
+        <view class="wrong-actions">
+          <text class="action-icon" bindtap="toggleReview" data-id="{{item.id}}">
+            {{item.reviewed ? '🔄' : '📖'}}
+          </text>
+          <text class="action-icon delete" bindtap="removeQuestion" data-id="{{item.id}}">🗑️</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredQuestions.length === 0}}" class="empty-state">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">{{wrongQuestions.length === 0 ? '暂无错题' : '没有符合条件的错题'}}</text>
+    <view class="empty-action" bindtap="goToPractice">
+      <text>去刷题</text>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredQuestions.length > 0}}" class="bottom-action">
+    <view class="practice-btn" bindtap="startReview">
+      <text>📖 开始复习 ({{unreviewedCount}}题)</text>
+    </view>
+  </view>
+</view>

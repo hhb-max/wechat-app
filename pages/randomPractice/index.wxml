@@ -1,0 +1,96 @@
+<view class="container {{theme === 'dark' ? 'page-dark' : ''}}">
+  <view class="question-header">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: {{progressPercent}}%"></view>
+    </view>
+    <view class="question-count">
+      {{currentIndex + 1}} / {{questions.length}}
+    </view>
+  </view>
+
+  <view wx:if="{{!questions.length}}" class="loading-state">
+    <view class="loading-icon">📝</view>
+    <text class="loading-text">正在加载题目...</text>
+  </view>
+
+  <view wx:else class="question-content">
+    <view class="question-card card">
+      <view class="question-tag">
+        <text class="tag tag-primary">{{getCategoryName(currentQuestion && currentQuestion.categoryId)}}</text>
+      </view>
+      <view class="question-text">
+        {{currentQuestion && currentQuestion.question}}
+      </view>
+    </view>
+
+    <view class="options-list">
+      <view wx:for="{{currentQuestion && currentQuestion.options}}" 
+        wx:key="index"
+        class="option-item {{getOptionClass(index)}}"
+        bindtap="selectOption"
+        data-index="{{index}}"
+      >
+        <view class="option-letter">{{getLetter(index)}}</view>
+        <view class="option-content">{{item}}</view>
+        <view class="option-indicator">
+          <text wx:if="{{selectedAnswer === index && showResult}}">
+            {{index === (currentQuestion && currentQuestion.answer) ? '✓' : '✗'}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{showResult}}" class="explanation-card card">
+      <view class="explanation-header">
+        <text class="explanation-title">📖 答案解析</text>
+      </view>
+      <view class="explanation-content">
+        <text class="correct-answer">正确答案：{{getLetter(currentQuestion && currentQuestion.answer)}}</text>
+        <text class="explanation-text">{{currentQuestion && currentQuestion.explanation}}</text>
+      </view>
+    </view>
+
+    <view class="action-bar">
+      <view 
+        class="action-btn wrong-btn" 
+        wx:if="{{showResult && selectedAnswer !== (currentQuestion && currentQuestion.answer)}}"
+        bindtap="addToWrongBook"
+      >
+        <text>📌 加入错题本</text>
+      </view>
+      <view 
+        class="action-btn next-btn" 
+        wx:if="{{showResult}}"
+        bindtap="nextQuestion"
+      >
+        <text>{{currentIndex < questions.length - 1 ? '下一题' : '完成练习'}}</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showResult && currentIndex >= questions.length - 1}}" class="result-modal">
+    <view class="result-card">
+      <view class="result-icon">{{score >= 60 ? '🎉' : '💪'}}</view>
+      <text class="result-title">{{score >= 60 ? '练习完成！' : '继续加油！'}}</text>
+      <view class="result-stats">
+        <view class="result-stat">
+          <text class="stat-num correct">{{correctCount}}</text>
+          <text class="stat-label">正确</text>
+        </view>
+        <view class="result-stat">
+          <text class="stat-num wrong">{{wrongCount}}</text>
+          <text class="stat-label">错误</text>
+        </view>
+        <view class="result-stat">
+          <text class="stat-num">{{score}}%</text>
+          <text class="stat-label">正确率</text>
+        </view>
+      </view>
+      <view class="result-actions">
+        <view class="result-btn secondary" bindtap="goBack">返回</view>
+        <view class="result-btn primary" bindtap="retry">再练一次</view>
+      </view>
+    </view>
+  </view>
+</view>

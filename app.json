@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/index",
+    "pages/randomPractice/index",
+    "pages/wrongBook/index",
+    "pages/statistics/index",
+    "pages/aiChat/index",
+    "pages/mine/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "刷题学习",
+    "navigationBarBackgroundColor": "#6366F1",
+    "backgroundColor": "#F0F4FF",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "darkmode": true,
+  "themeLocation": "theme.json"
+}

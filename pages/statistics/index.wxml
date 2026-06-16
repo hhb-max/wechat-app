@@ -1,0 +1,108 @@
+<view class="container {{theme === 'dark' ? 'page-dark' : ''}}">
+  <view class="page-header">
+    <text class="page-title">成绩统计</text>
+    <text class="page-subtitle">学习进度一目了然</text>
+  </view>
+
+  <view class="stats-card card">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalQuestions}}</text>
+        <text class="stat-label">累计做题</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value correct">{{stats.correctCount}}</text>
+        <text class="stat-label">正确</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value wrong">{{stats.wrongCount}}</text>
+        <text class="stat-label">错误</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.studyDays}}</text>
+        <text class="stat-label">学习天</text>
+      </view>
+    </view>
+
+    <view class="accuracy-box">
+      <view class="accuracy-left">
+        <text class="accuracy-label">总正确率</text>
+        <text class="accuracy-value">{{accuracy}}%</text>
+        <view class="accuracy-progress">
+          <view class="accuracy-progress-fill" style="{{accuracyBarStyle}}"></view>
+        </view>
+        <text class="accuracy-hint">{{hasRecords ? '继续刷题提升正确率' : '暂无答题数据，先去刷题吧'}}</text>
+      </view>
+      <view class="accuracy-badge">
+        <text class="accuracy-badge-num">{{accuracy}}</text>
+        <text class="accuracy-badge-unit">%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="chart-card card">
+    <view class="card-title">近 7 天学习趋势</view>
+    <view class="bar-chart">
+      <view class="chart-bars">
+        <view wx:for="{{weeklyChart}}" wx:key="date" class="bar-item">
+          <text class="bar-count">{{item.total > 0 ? item.total : ''}}</text>
+          <view class="bar-wrapper">
+            <view class="bar-bg" style="{{item.barBgStyle}}"></view>
+            <view class="bar-correct" style="{{item.barCorrectStyle}}"></view>
+          </view>
+          <text class="bar-label">{{item.dayLabel}}</text>
+        </view>
+      </view>
+      <view class="chart-legend">
+        <view class="legend-item">
+          <view class="legend-dot bg"></view>
+          <text class="legend-text">总题数</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-dot correct"></view>
+          <text class="legend-text">正确</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="chart-card card">
+    <view class="card-title">月度统计</view>
+    <view class="monthly-list">
+      <view wx:for="{{monthlyChart}}" wx:key="month" class="monthly-item">
+        <view class="monthly-row">
+          <text class="monthly-month">{{item.monthLabel}}</text>
+          <text class="monthly-rate">{{item.accuracy}}%</text>
+        </view>
+        <view class="monthly-bar">
+          <view class="monthly-bg" style="{{item.barBgStyle}}"></view>
+          <view class="monthly-correct" style="{{item.barCorrectStyle}}"></view>
+        </view>
+        <text class="monthly-text">正确 {{item.correct}} / 共 {{item.total}} 题</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="records-card card">
+    <view class="card-title">最近答题记录</view>
+    <view class="records-list">
+      <view
+        wx:for="{{recentRecords}}"
+        wx:key="recordKey"
+        class="record-item"
+      >
+        <view class="record-left">
+          <text class="record-category">{{item.categoryName}}</text>
+          <text class="record-time">{{item.timeText}}</text>
+        </view>
+        <view class="record-badge {{item.isCorrect ? 'correct' : 'wrong'}}">
+          {{item.isCorrect ? '正确' : '错误'}}
+        </view>
+      </view>
+      <view wx:if="{{recentRecords.length === 0}}" class="empty-records">
+        <text class="empty-icon">📝</text>
+        <text>暂无答题记录，去刷题吧</text>
+      </view>
+    </view>
+  </view>
+</view>

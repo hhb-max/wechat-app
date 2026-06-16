@@ -1,0 +1,81 @@
+<view class="container {{theme === 'dark' ? 'page-dark' : ''}}">
+  <view class="chat-header">
+    <text class="header-title">AI 智能助手</text>
+    <text class="header-subtitle">学习问题 · 方法技巧 · 随时解答</text>
+  </view>
+
+  <scroll-view
+    class="chat-messages"
+    scroll-y
+    scroll-with-animation
+    scroll-top="{{scrollTop}}"
+  >
+    <view class="message-list">
+      <view class="system-message">
+        <text>您好！我是您的 AI 学习助手，有什么学习问题都可以问我。</text>
+      </view>
+
+      <view
+        wx:for="{{messages}}"
+        wx:key="id"
+        class="message-item {{item.type === 'user' ? 'user' : 'ai'}}"
+      >
+        <view class="message-avatar">{{item.type === 'user' ? '👤' : '🤖'}}</view>
+        <view class="message-content {{item.isError ? 'error' : ''}}">
+          <text class="message-text">{{item.content}}</text>
+          <text class="message-time">{{item.timeText}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{isLoading}}" class="message-item ai">
+        <view class="message-avatar">🤖</view>
+        <view class="message-content loading-bubble">
+          <view class="typing-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+          <text class="loading-text">正在思考中...</text>
+        </view>
+      </view>
+
+      <view class="scroll-anchor"></view>
+    </view>
+  </scroll-view>
+
+  <view class="footer-panel">
+    <scroll-view class="quick-scroll" scroll-x>
+      <view class="quick-list">
+        <view
+          wx:for="{{quickQuestions}}"
+          wx:key="index"
+          class="quick-item {{isLoading ? 'disabled' : ''}}"
+          bindtap="sendQuickQuestion"
+          data-question="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="input-area">
+      <view class="input-wrap">
+        <input
+          class="chat-input"
+          placeholder="输入您的问题..."
+          value="{{inputText}}"
+          disabled="{{isLoading}}"
+          confirm-type="send"
+          bindinput="onInputChange"
+          bindconfirm="sendMessage"
+        />
+      </view>
+      <view
+        class="send-btn {{canSend && !isLoading ? 'active' : ''}}"
+        bindtap="sendMessage"
+      >
+        <text>{{isLoading ? '...' : '发送'}}</text>
+      </view>
+    </view>
+  </view>
+</view>

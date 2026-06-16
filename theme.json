@@ -1,0 +1,16 @@
+{
+  "light": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "刷题学习",
+    "navigationBarBackgroundColor": "#6366F1",
+    "backgroundColor": "#F0F4FF",
+    "backgroundTextStyle": "dark"
+  },
+  "dark": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "刷题学习",
+    "navigationBarBackgroundColor": "#1E1B4B",
+    "backgroundColor": "#0F172A",
+    "backgroundTextStyle": "light"
+  }
+}
